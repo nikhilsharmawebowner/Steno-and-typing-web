@@ -17,10 +17,10 @@
 
         .login-card { background: #ffffff; padding: 30px 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); width: 340px; margin: 80px auto; }
         .login-card h2 { margin-top: 0; text-align: center; color: #333; }
-        .input-group { margin-bottom: 15px; }
-        .input-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 13px; color: #555; }
+        .input-group { margin-bottom: 12px; }
+        .input-group label { display: block; margin-bottom: 4px; font-weight: bold; font-size: 13px; color: #555; }
         .input-wrapper { position: relative; display: flex; align-items: center; }
-        .input-wrapper input, select, textarea { width: 100%; padding: 9px 35px 9px 9px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; box-sizing: border-box; }
+        .input-wrapper input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; box-sizing: border-box; }
         .toggle-icon { position: absolute; right: 10px; cursor: pointer; user-select: none; }
 
         button { width: 100%; padding: 10px; background: #007bff; border: none; border-radius: 5px; color: white; font-weight: bold; cursor: pointer; margin-top: 5px; }
@@ -56,11 +56,16 @@
         .custom-editor { min-height: 120px; background: white; outline: none; resize: vertical; box-sizing: border-box; line-height: 1.6; }
         .dictation-display-box { max-height: 150px; overflow-y: auto; background: #fff; padding: 10px; border: 1px solid #ccc; line-height: 1.8; }
 
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 2000; }
-        .modal-card { background: white; width: 400px; max-width: 92%; border-radius: 8px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 15px; box-sizing: border-box; }
+        .modal-card { background: white; width: 460px; max-width: 96%; max-height: 90vh; overflow-y: auto; border-radius: 8px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
         .modal-card h3 { margin-top: 0; color: #333; }
         .modal-buttons { display: flex; gap: 10px; margin-top: 15px; }
         .small-btn { width: auto; padding: 5px 9px; font-size: 11px; margin-top: 2px; }
+
+        .edit-fee-box { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 10px; margin-top: 10px; }
+        .edit-fee-row { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+        .edit-fee-row input[type="number"] { width: 110px; padding: 6px; font-size: 12px; }
+        .edit-fee-row input[type="date"] { width: 145px; padding: 6px; font-size: 12px; }
     </style>
 </head>
 <body>
@@ -100,7 +105,6 @@
         </div>
     </div>
 
-    <!-- Total Fee hata diya gaya hai -->
     <div class="task-bar-card" style="background: #fff; border-color: #007bff;">
         <h3>Add New Student</h3>
         <div class="form-grid" style="background: transparent; padding: 0;">
@@ -302,10 +306,10 @@
     <div class="page-box"><textarea rows="6" style="width:100%;"></textarea></div>
 </div>
 
-<!-- EDIT STUDENT MODAL (Total Fee hata diya gaya hai) -->
+<!-- EDIT STUDENT MODAL (Student Info + Editable Monthly Fee Amount & Date) -->
 <div id="editStudentModal" class="modal-overlay">
     <div class="modal-card">
-        <h3>Edit Student Data</h3>
+        <h3>Edit Student & Monthly Fees</h3>
         <input type="hidden" id="editDocId">
         <div class="input-group"><label>Student ID</label><input type="text" id="editStId"></div>
         <div class="input-group"><label>Password</label><input type="text" id="editStPass"></div>
@@ -313,6 +317,14 @@
         <div class="input-group"><label>Course</label><input type="text" id="editStCourse"></div>
         <div class="input-group"><label>Contact</label><input type="text" id="editStContact"></div>
         <div class="input-group"><label>Qualification</label><input type="text" id="editStQual"></div>
+
+        <div class="edit-fee-box">
+            <label style="display:block; font-weight:bold; font-size:13px; margin-bottom:6px; color:#333;">
+                Edit Monthly Fee Amount & Date
+            </label>
+            <div id="editFeeEntriesContainer"></div>
+        </div>
+
         <div class="modal-buttons">
             <button class="btn-danger" style="margin-top:0;" onclick="closeEditModal()">Cancel</button>
             <button class="btn-success" style="margin-top:0;" onclick="saveEditedStudent()">Update Student</button>
@@ -482,7 +494,6 @@
         }
     }
 
-    // ADD NEW STUDENT (Without Total Fee, with Monthly Fee + Date)
     async function addStudent() {
         const studentId = document.getElementById('stId').value.trim();
         const password = document.getElementById('stPass').value.trim();
@@ -537,7 +548,6 @@
         alert('Student safaltapoorvak add ho gaya hai!');
     }
 
-    // ADD MONTHLY FEE WITH DATE
     async function addMonthlyFee(docId) {
         const amountInput = document.getElementById(`monthlyFeeAmt_${docId}`);
         const dateInput = document.getElementById(`monthlyFeeDate_${docId}`);
@@ -572,7 +582,37 @@
         alert(`₹${amount} monthly fee (${formatMonthLabel(dateVal)}) add ho gayi hai!`);
     }
 
-    // OPEN EDIT MODAL (Loads existing student data)
+    function renderEditFeeRows(feeList) {
+        const container = document.getElementById('editFeeEntriesContainer');
+        container.innerHTML = '';
+
+        if (!feeList.length) {
+            container.innerHTML = '<em style="font-size:12px; color:#666;">Is student ki koi monthly fee entry nahi hai.</em>';
+            return;
+        }
+
+        feeList.forEach((item, index) => {
+            const row = document.createElement('div');
+            row.className = 'edit-fee-row';
+            row.dataset.index = index;
+            row.innerHTML = `
+                <input type="number" class="edit-fee-amount" value="${item.amount ?? ''}" placeholder="Amount ₹" min="0">
+                <input type="date" class="edit-fee-date" value="${item.date || getTodayDate()}">
+                <button type="button" class="btn-danger small-btn" style="margin-top:0;" onclick="removeEditFeeRow(this)">✕</button>
+            `;
+            container.appendChild(row);
+        });
+    }
+
+    function removeEditFeeRow(btnEl) {
+        const row = btnEl.closest('.edit-fee-row');
+        if (row) row.remove();
+        const container = document.getElementById('editFeeEntriesContainer');
+        if (!container.querySelector('.edit-fee-row')) {
+            container.innerHTML = '<em style="font-size:12px; color:#666;">Saari fee entries hata di gayi hain.</em>';
+        }
+    }
+
     function openEditStudentModal(docId) {
         const st = students.find(s => s.docId === docId);
         if (!st) return;
@@ -585,6 +625,9 @@
         document.getElementById('editStContact').value = st.contact || '';
         document.getElementById('editStQual').value = st.qualification || '';
 
+        const feeHistory = Array.isArray(st.feeHistory) ? st.feeHistory : [];
+        renderEditFeeRows(feeHistory);
+
         document.getElementById('editStudentModal').style.display = 'flex';
     }
 
@@ -592,22 +635,46 @@
         document.getElementById('editStudentModal').style.display = 'none';
     }
 
-    // SAVE EDITED STUDENT (Updates same document instead of adding new)
     async function saveEditedStudent() {
         const docId = document.getElementById('editDocId').value;
-        const updatedData = {
-            studentId: document.getElementById('editStId').value.trim(),
-            password: document.getElementById('editStPass').value.trim(),
-            name: document.getElementById('editStName').value.trim(),
-            course: document.getElementById('editStCourse').value.trim(),
-            contact: document.getElementById('editStContact').value.trim(),
-            qualification: document.getElementById('editStQual').value.trim()
-        };
+        const studentId = document.getElementById('editStId').value.trim();
+        const password = document.getElementById('editStPass').value.trim();
+        const name = document.getElementById('editStName').value.trim();
+        const course = document.getElementById('editStCourse').value.trim();
+        const contact = document.getElementById('editStContact').value.trim();
+        const qualification = document.getElementById('editStQual').value.trim();
 
-        if (!updatedData.studentId || !updatedData.password || !updatedData.name) {
+        if (!studentId || !password || !name) {
             alert('ID, Password aur Name khali nahi reh sakte!');
             return;
         }
+
+        const feeRows = document.querySelectorAll('#editFeeEntriesContainer .edit-fee-row');
+        const updatedFeeHistory = [];
+
+        for (const row of feeRows) {
+            const amtVal = parseFloat(row.querySelector('.edit-fee-amount').value);
+            const dateVal = row.querySelector('.edit-fee-date').value;
+            if (isNaN(amtVal) || amtVal < 0 || !dateVal) {
+                alert('Kripya har monthly fee entry ka sahi amount aur date daalein!');
+                return;
+            }
+            updatedFeeHistory.push({
+                amount: amtVal,
+                date: dateVal,
+                type: 'Monthly Fee'
+            });
+        }
+
+        const updatedData = {
+            studentId,
+            password,
+            name,
+            course,
+            contact,
+            qualification,
+            feeHistory: updatedFeeHistory
+        };
 
         if (isFirebaseActive && db) {
             await db.collection("students").doc(docId).update(updatedData);
@@ -621,7 +688,7 @@
         }
 
         closeEditModal();
-        alert('Student data update ho gaya hai!');
+        alert('Student data aur monthly fee entries update ho gayi hain!');
     }
 
     async function deleteSingleStudent(docId) {
