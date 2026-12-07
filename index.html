@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Steno & Typing Software</title>
-    <!-- Hindi Web Fonts Embed -->
     <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-    
-    <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 
@@ -18,7 +15,6 @@
         body { font-family: Arial, sans-serif; background: #eef2f5; margin: 0; padding: 20px; }
         .hidden { display: none !important; }
 
-        /* Login Card */
         .login-card { background: #ffffff; padding: 30px 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); width: 340px; margin: 80px auto; }
         .login-card h2 { margin-top: 0; text-align: center; color: #333; }
         .input-group { margin-bottom: 15px; }
@@ -26,7 +22,7 @@
         .input-wrapper { position: relative; display: flex; align-items: center; }
         .input-wrapper input, select, textarea { width: 100%; padding: 9px 35px 9px 9px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; box-sizing: border-box; }
         .toggle-icon { position: absolute; right: 10px; cursor: pointer; user-select: none; }
-        
+
         button { width: 100%; padding: 10px; background: #007bff; border: none; border-radius: 5px; color: white; font-weight: bold; cursor: pointer; margin-top: 5px; }
         button:hover { background: #0056b3; }
         .btn-success { background: #28a745; }
@@ -36,29 +32,22 @@
         .btn-warning { background: #ffc107; color: #212529; }
         .btn-warning:hover { background: #e0a800; }
 
-        /* Container & Sections */
-        .container { max-width: 1300px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .container { max-width: 1350px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ddd; padding-bottom: 10px; margin-bottom: 20px; }
-        
+
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; background: #f8f9fa; padding: 15px; border-radius: 6px; margin-bottom: 20px; }
         .task-bar-card { background: #eef7ff; border: 1px solid #b6d4fe; padding: 15px; border-radius: 6px; margin-bottom: 20px; }
         .credentials-card { background: #fff3cd; border: 1px solid #ffeeba; padding: 15px; border-radius: 6px; margin-bottom: 20px; }
 
-        /* Table Styling */
         table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 12px; }
         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: middle; }
         th { background: #007bff; color: white; }
         tr:nth-child(even) { background: #f9f9f9; }
-        .fee-badge { background: #e2e3e5; padding: 3px 6px; border-radius: 4px; font-size: 11px; display: inline-block; margin: 2px 0; }
-        
+        .fee-badge { background: #e7f1ff; border: 1px solid #b6d4fe; padding: 3px 6px; border-radius: 4px; font-size: 11px; display: inline-block; margin: 2px 0; }
+
         .page-box { border: 2px dashed #007bff; padding: 20px; text-align: left; background: #fafafa; margin-top: 20px; }
-        .photo-preview { width: 50px; height: 50px; border-radius: 5px; border: 1px solid #ccc; background: #eee; }
-
-        /* Result Box */
         .result-box { background: #e2e3e5; border-left: 4px solid #007bff; padding: 15px; margin-top: 15px; border-radius: 4px; }
-        .error-list { max-height: 150px; overflow-y: auto; background: white; padding: 10px; border: 1px solid #ccc; margin-top: 10px; font-size: 14px; }
 
-        /* Fonts for Typing Area */
         .font-mangal { font-family: 'Tiro Devanagari Hindi', 'Arial', sans-serif !important; font-size: 18px; }
         .font-krutidev010 { font-family: 'KrutiDev', 'Kruti Dev 010', sans-serif !important; font-size: 20px; font-weight: normal !important; }
         .font-krutidev011 { font-family: 'KrutiDev', 'Kruti Dev 010', sans-serif !important; font-size: 20px; font-weight: bold !important; }
@@ -66,13 +55,12 @@
 
         .custom-editor { min-height: 120px; background: white; outline: none; resize: vertical; box-sizing: border-box; line-height: 1.6; }
         .dictation-display-box { max-height: 150px; overflow-y: auto; background: #fff; padding: 10px; border: 1px solid #ccc; line-height: 1.8; }
-        .steno-word.highlight { background: #ffc107; padding: 2px 4px; border-radius: 3px; font-weight: bold; }
 
-        /* Modal Overlay for Editing Student Data */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 2000; }
-        .modal-card { background: white; width: 400px; border-radius: 8px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .modal-card { background: white; width: 400px; max-width: 92%; border-radius: 8px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
         .modal-card h3 { margin-top: 0; color: #333; }
         .modal-buttons { display: flex; gap: 10px; margin-top: 15px; }
+        .small-btn { width: auto; padding: 5px 9px; font-size: 11px; margin-top: 2px; }
     </style>
 </head>
 <body>
@@ -99,7 +87,7 @@
 <!-- PAGE 2: OWNER DASHBOARD -->
 <div id="ownerDashboard" class="container hidden">
     <div class="header">
-        <h2>Owner Dashboard (Page 2)</h2>
+        <h2>Owner Dashboard</h2>
         <button style="width: auto; background: #dc3545;" onclick="logout()">Logout</button>
     </div>
 
@@ -112,17 +100,18 @@
         </div>
     </div>
 
+    <!-- Total Fee hata diya gaya hai -->
     <div class="task-bar-card" style="background: #fff; border-color: #007bff;">
-        <h3>Add New Student (Live Firebase Mode)</h3>
+        <h3>Add New Student</h3>
         <div class="form-grid" style="background: transparent; padding: 0;">
-            <div><label>Student ID</label><input type="text" id="stId" placeholder="ID"></div>
-            <div><label>Password</label><input type="text" id="stPass" placeholder="Pass"></div>
+            <div><label>Student ID</label><input type="text" id="stId" placeholder="Student ID"></div>
+            <div><label>Password</label><input type="text" id="stPass" placeholder="Password"></div>
             <div><label>Name</label><input type="text" id="stName" placeholder="Full Name"></div>
             <div><label>Course</label><input type="text" id="stCourse" placeholder="Course"></div>
             <div><label>Contact</label><input type="text" id="stContact" placeholder="Phone"></div>
             <div><label>Qualification</label><input type="text" id="stQual" placeholder="Qualification"></div>
-            <div><label>Total Fee (₹)</label><input type="number" id="stTotalFee" placeholder="Total Fee"></div>
-            <div><label>Initial Paid Fee (₹)</label><input type="number" id="stPaidFee" placeholder="First Installment"></div>
+            <div><label>First Monthly Fee (₹)</label><input type="number" id="stInitialFee" placeholder="Optional Fee"></div>
+            <div><label>Fee Date</label><input type="date" id="stFeeDate"></div>
             <div><label>&nbsp;</label><button class="btn-success" onclick="addStudent()">Add Student</button></div>
         </div>
     </div>
@@ -133,10 +122,10 @@
             <div>
                 <label>Select Test Mode</label>
                 <select id="ownerNavigationMode">
-                    <option value="4">Column 1: Hindi Steno (Go to Page 4)</option>
-                    <option value="5">Column 2: Hindi Typing (Go to Page 5)</option>
-                    <option value="6">Column 3: English Steno (Go to Page 6)</option>
-                    <option value="7">Column 4: English Typing (Go to Page 7)</option>
+                    <option value="4">Column 1: Hindi Steno (Page 4)</option>
+                    <option value="5">Column 2: Hindi Typing (Page 5)</option>
+                    <option value="6">Column 3: English Steno (Page 6)</option>
+                    <option value="7">Column 4: English Typing (Page 7)</option>
                 </select>
             </div>
             <div><label>&nbsp;</label><button class="btn-success" onclick="navigateFromOwner()">Enter Test Mode Page</button></div>
@@ -157,7 +146,7 @@
                 </select>
             </div>
             <div>
-                <label>Select Font Mode for Typing</label>
+                <label>Select Font Mode</label>
                 <select id="ownerParaFontSelect" onchange="updateOwnerTypingFont()">
                     <option value="font-mangal">Mangal (Unicode / Normal)</option>
                     <option value="font-krutidev011">Kruti Dev 011 (Remington)</option>
@@ -167,7 +156,7 @@
             </div>
             <div><label>Title</label><input type="text" id="paraTitle" placeholder="Paragraph Title"></div>
             <div><label>Audio File URL (.mp3)</label><input type="text" id="paraAudioUrl" placeholder="Paste Direct .mp3 Link"></div>
-            
+
             <div style="grid-column: span 2; background: #fff; padding: 10px; border: 1px solid #b6d4fe; border-radius: 5px;">
                 <label><b>Live Voice Recorder Studio (Optional):</b></label>
                 <div style="display: flex; gap: 10px; margin-top: 5px; align-items: center;">
@@ -180,7 +169,7 @@
 
             <div style="grid-column: span 2;">
                 <label>Content (For Backend Accuracy Checking)</label>
-                <textarea id="paraContent" class="custom-editor font-mangal" rows="4" placeholder="Type paragraph text here for backend evaluation..." onkeydown="handleKrutiDevEngine(event, 'ownerParaFontSelect', this)"></textarea>
+                <textarea id="paraContent" class="custom-editor font-mangal" rows="4" placeholder="Type paragraph text here..."></textarea>
             </div>
         </div>
         <button id="saveParaBtn" class="btn-success" onclick="saveParagraph()">Save Paragraph & Audio</button>
@@ -194,7 +183,7 @@
     </div>
 
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-        <h3>Student List & Fee History</h3>
+        <h3>Student List & Monthly Fee History</h3>
         <button class="btn-danger" style="width: auto;" onclick="deleteSelectedStudents()">Delete Selected</button>
     </div>
     <div style="overflow-x:auto;">
@@ -202,15 +191,14 @@
             <thead>
                 <tr>
                     <th><input type="checkbox" id="selectAll" onclick="toggleSelectAll(this)"></th>
-                    <th>Photo</th>
-                    <th>ID / Pass</th>
+                    <th>Student ID / Pass</th>
                     <th>Name</th>
                     <th>Course</th>
                     <th>Contact</th>
                     <th>Qual.</th>
-                    <th>Total Fee</th>
-                    <th>Add Fee</th>
-                    <th>History</th>
+                    <th>Total Paid</th>
+                    <th>Add Monthly Fee + Date</th>
+                    <th>Monthly Fee History</th>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -222,7 +210,7 @@
 <!-- PAGE 3: STUDENT DASHBOARD -->
 <div id="studentDashboard" class="container hidden">
     <div class="header">
-        <h2 id="studentWelcome">Student Dashboard (Page 3)</h2>
+        <h2 id="studentWelcome">Student Dashboard</h2>
         <button style="width: auto; background: #dc3545;" onclick="logout()">Logout</button>
     </div>
 
@@ -232,10 +220,10 @@
             <div>
                 <label>Select Category</label>
                 <select id="studentNavigationMode">
-                    <option value="4">Column 1: Hindi Steno (Go to Page 4)</option>
-                    <option value="5">Column 2: Hindi Typing (Go to Page 5)</option>
-                    <option value="6">Column 3: English Steno (Go to Page 6)</option>
-                    <option value="7">Column 4: English Typing (Go to Page 7)</option>
+                    <option value="4">Column 1: Hindi Steno (Page 4)</option>
+                    <option value="5">Column 2: Hindi Typing (Page 5)</option>
+                    <option value="6">Column 3: English Steno (Page 6)</option>
+                    <option value="7">Column 4: English Typing (Page 7)</option>
                 </select>
             </div>
             <div><label>&nbsp;</label><button class="btn-success" onclick="navigateFromStudent()">Enter Test Mode Page</button></div>
@@ -243,7 +231,7 @@
     </div>
 </div>
 
-<!-- PAGE 4: HINDI STENO (REAL AUDIO DICTATION MODE) -->
+<!-- PAGE 4: HINDI STENO -->
 <div id="page4" class="container hidden">
     <div class="header">
         <h2>Page 4: Hindi Steno Real Audio Dictation Test</h2>
@@ -278,18 +266,12 @@
     </div>
 
     <div class="page-box">
-        <h3>Real Audio Dictation Player (Listen & Write on Paper)</h3>
-        <p><i>(Aapko screen par text nahi dikhega. Sirf audio play karke steno note karni hai.)</i>[span_0](start_span)[span_0](end_span)</p>
-        
+        <h3>Real Audio Dictation Player</h3>
         <audio id="dictationAudioPlayer" controls style="width: 100%; margin-top: 10px;" onplay="changeAudioPlaybackSpeed()"></audio>
-
         <hr style="margin: 20px 0;">
-
-        <h3>Re-Type Box (Type Steno Notes Here in Hindi)</h3>
-        <textarea id="p4ReTypeArea" class="custom-editor font-mangal" rows="6" placeholder="Audio sun kar steno notebook me likhein, fir yahan type karein..." onkeydown="handleKrutiDevEngine(event, 'stenoFontSelect', this)"></textarea>
-
-        <button class="btn-warning" style="margin-top: 10px; font-weight: bold;" onclick="calculateStenoAccuracy()">Check Accuracy & Mistakes</button>
-
+        <h3>Re-Type Box</h3>
+        <textarea id="p4ReTypeArea" class="custom-editor font-mangal" rows="6" placeholder="Audio sun kar steno notebook me likhein, fir yahan type karein..."></textarea>
+        <button class="btn-warning" style="margin-top: 10px;" onclick="calculateStenoAccuracy()">Check Accuracy & Mistakes</button>
         <div id="p4ResultBox" class="result-box hidden">
             <h4>Performance Result:</h4>
             <div id="p4ResultDetails"></div>
@@ -303,88 +285,24 @@
         <h2>Page 5: Hindi Typing Practice & Test</h2>
         <button style="width:auto;" onclick="backToDashboard()">Back to Dashboard</button>
     </div>
-
-    <div class="form-grid" style="background: #f0f7ff; border: 1px solid #cce5ff;">
-        <div>
-            <label style="color:#0056b3;"><b>Column 1: Select Paragraph</b></label>
-            <select id="p5ParaSelect" onchange="loadSelectedP5Para()">
-                <option value="">-- Choose Paragraph --</option>
-            </select>
-        </div>
-        <div>
-            <label style="color:#0056b3;"><b>Column 2: Time Duration</b></label>
-            <select id="p5TimeSelect" onchange="updateP5TimerHighlight()"></select>
-        </div>
-        <div>
-            <label style="color:#0056b3;"><b>Column 3: Word Limit</b></label>
-            <select id="p5WordLimitSelect" onchange="applyWordLimitToP5Para()">
-                <option value="all">All Words</option>
-                <option value="100">100 Words</option>
-                <option value="200">200 Words</option>
-                <option value="500">500 Words</option>
-            </select>
-        </div>
-        <div>
-            <label style="color:#0056b3;"><b>Column 4: Select Hindi Font</b></label>
-            <select id="p5FontSelect" onchange="changeTypingFont('p5TypingArea', this.value)">
-                <option value="font-mangal">Mangal (Unicode / Inscript)</option>
-                <option value="font-krutidev011">Kruti Dev 011 (Remington)</option>
-                <option value="font-krutidev010">Kruti Dev 010 (Remington)</option>
-                <option value="font-devlys">Devlys 010</option>
-            </select>
-        </div>
-    </div>
-
     <div class="page-box">
-        <h3>Paragraph Reading Box</h3>
-        <p><b>Original Text Preview:</b> <span id="p5TimerDisplay" style="float: right; color: #d9534f; font-weight: bold;">Time: 0:00</span></p>
-        
-        <div id="p5DictationText" class="dictation-display-box font-mangal">
-            <em>Kripya Column 1 se paragraph select karein...</em>[span_1](start_span)[span_1](end_span)
-        </div>
-
-        <div style="margin-top: 15px; display: flex; gap: 10px; align-items: center;">
-            <button class="btn-success" style="width: auto; padding: 8px 16px;" onclick="submitP5TestManually()">✓ Submit Test Now</button>
-            <button class="btn-danger" style="width: auto; padding: 8px 16px;" onclick="stopP5Test()">⏹️ Reset Test</button>
-        </div>
-
-        <hr style="margin: 20px 0;">
-
-        <h3>Typing Area (Type Here in Hindi)</h3>
-        <textarea id="p5TypingArea" class="custom-editor font-mangal" rows="6" placeholder="Yahan type karna shuru karein, timer apne aap start ho jayega..." onkeydown="handleKrutiDevEngine(event, 'p5FontSelect', this)" oninput="handleP5LiveTyping()"></textarea>
-
-        <div id="p5ResultBox" class="result-box hidden">
-            <h4>Performance Result:</h4>
-            <div id="p5ResultDetails"></div>
-        </div>
+        <select id="p5ParaSelect" onchange="loadSelectedP5Para()"><option value="">-- Choose Paragraph --</option></select>
+        <div id="p5DictationText" class="dictation-display-box font-mangal" style="margin-top:10px;"><em>Paragraph select karein...</em></div>
+        <textarea id="p5TypingArea" class="custom-editor font-mangal" rows="6" style="margin-top:10px;" placeholder="Yahan type karein..."></textarea>
     </div>
 </div>
 
-<!-- PAGE 6: ENGLISH STENO -->
 <div id="page6" class="container hidden">
-    <div class="header">
-        <h2>Page 6: English Steno</h2>
-        <button style="width:auto;" onclick="backToDashboard()">Back</button>
-    </div>
-    <div class="page-box">
-        <h3>English Steno Dictation Mode</h3>
-        <textarea id="p6TypingArea" rows="6" placeholder="Type English Steno here..." style="width:100%; padding:10px;"></textarea>
-    </div>
+    <div class="header"><h2>Page 6: English Steno</h2><button style="width:auto;" onclick="backToDashboard()">Back</button></div>
+    <div class="page-box"><textarea rows="6" style="width:100%;"></textarea></div>
 </div>
 
-<!-- PAGE 7: ENGLISH TYPING -->
 <div id="page7" class="container hidden">
-    <div class="header">
-        <h2>Page 7: English Typing</h2>
-        <button style="width:auto;" onclick="backToDashboard()">Back</button>
-    </div>
-    <div class="page-box">
-        <h3>English Typing Practice Mode</h3>
-        <textarea id="p7TypingArea" rows="6" placeholder="Type English here..." style="width:100%; padding:10px;"></textarea>
-    </div>
+    <div class="header"><h2>Page 7: English Typing</h2><button style="width:auto;" onclick="backToDashboard()">Back</button></div>
+    <div class="page-box"><textarea rows="6" style="width:100%;"></textarea></div>
 </div>
 
-<!-- EDIT STUDENT DATA MODAL -->
+<!-- EDIT STUDENT MODAL (Total Fee hata diya gaya hai) -->
 <div id="editStudentModal" class="modal-overlay">
     <div class="modal-card">
         <h3>Edit Student Data</h3>
@@ -395,16 +313,14 @@
         <div class="input-group"><label>Course</label><input type="text" id="editStCourse"></div>
         <div class="input-group"><label>Contact</label><input type="text" id="editStContact"></div>
         <div class="input-group"><label>Qualification</label><input type="text" id="editStQual"></div>
-        <div class="input-group"><label>Total Fee (₹)</label><input type="number" id="editStTotalFee"></div>
         <div class="modal-buttons">
             <button class="btn-danger" style="margin-top:0;" onclick="closeEditModal()">Cancel</button>
-            <button class="btn-success" style="margin-top:0;" onclick="saveEditedStudent()">Save Changes</button>
+            <button class="btn-success" style="margin-top:0;" onclick="saveEditedStudent()">Update Student</button>
         </div>
     </div>
 </div>
 
 <script>
-    // EXACT FIREBASE CONFIGURATION
     const firebaseConfig = {
         apiKey: "AIzaSyB1vFIVBkJSZfTeYGczoIoW54HlXWSZHnc",
         authDomain: "stenotypingweb.firebaseapp.com",
@@ -419,12 +335,12 @@
     let isFirebaseActive = false;
 
     if (!firebase.apps.length) {
-        try { 
-            firebase.initializeApp(firebaseConfig); 
+        try {
+            firebase.initializeApp(firebaseConfig);
             db = firebase.firestore();
             isFirebaseActive = true;
-        } catch(e) { 
-            console.log('Firebase Init Error:', e); 
+        } catch (e) {
+            console.log('Firebase Init Error:', e);
         }
     }
 
@@ -432,58 +348,32 @@
     let students = [];
     let paragraphs = [];
     let currentUserRole = '';
-    
-    // Live Recorder Variables
-    let mediaRecorder;
-    let recordedAudioChunks = [];
-    let generatedAudioBase64 = '';
-
-    // Page 4 Steno active text storage
     let currentStenoActiveContent = '';
 
-    // Page 5 variables
-    let currentP5ActiveText = '';
-    let currentP5WordsList = [];
-    let p5TimerInterval = null;
-    let p5TotalSecondsAllowed = 0;
-    let p5ElapsedSeconds = 0;
-    let p5TestStarted = false;
+    let mediaRecorder;
+    let recordedAudioChunks = [];
 
-    // HELPER: CLEAN AND SPLIT WORDS ACCURATELY
+    function getTodayDate() {
+        return new Date().toISOString().split('T')[0];
+    }
+
+    function formatMonthLabel(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr + 'T00:00:00');
+        if (isNaN(d)) return dateStr;
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
     function cleanAndSplitWords(text) {
         if (!text) return [];
         return text.trim().replace(/\s+/g, ' ').split(' ').filter(w => w.length > 0);
     }
 
-    // HARDCORE KRUTIDEV MAPPING ENGINE
-    function handleKrutiDevEngine(e, selectId, element) {
-        const fontVal = document.getElementById(selectId).value;
-        if (fontVal === 'font-krutidev010' || fontVal === 'font-krutidev011' || fontVal === 'font-devlys') {
-            let code = e.code;
-            let key = e.key;
-            let shift = e.shiftKey;
-            let insertChar = null;
-
-            if (code === "KeyA" || key.toLowerCase() === 'a' || key === 'ड' || key === 'ड़') {
-                insertChar = shift ? "A" : "a"; 
-            }
-
-            if (insertChar !== null) {
-                e.preventDefault();
-                const start = element.selectionStart;
-                const end = element.selectionEnd;
-                const val = element.value;
-                element.value = val.substring(0, start) + insertChar + val.substring(end);
-                element.selectionStart = element.selectionEnd = start + insertChar.length;
-            }
-        }
-    }
-
     window.onload = function() {
+        document.getElementById('stFeeDate').value = getTodayDate();
         if (isFirebaseActive && db) {
             syncFirebaseData();
         } else {
-            alert('Firebase active nahi hai! Local data load kiya ja raha hai.');
             students = JSON.parse(localStorage.getItem('app_students')) || [];
             paragraphs = JSON.parse(localStorage.getItem('app_paragraphs')) || [];
             renderStudents();
@@ -491,37 +381,37 @@
             loadStenoParagraphs();
             loadP5Paragraphs();
         }
-        populateP5TimeDropdown();
     };
+
+    function saveLocalFallback() {
+        localStorage.setItem('app_students', JSON.stringify(students));
+        localStorage.setItem('app_paragraphs', JSON.stringify(paragraphs));
+    }
 
     function syncFirebaseData() {
         db.collection("students").onSnapshot((snapshot) => {
             students = [];
             snapshot.forEach((doc) => {
-                students.push({ id: doc.id, ...doc.data() });
+                students.push({ docId: doc.id, ...doc.data() });
             });
             renderStudents();
-        }, (error) => {
-            console.error("Firebase Student Sync Error:", error);
-        });
+        }, (err) => console.error("Student Sync Error:", err));
 
         db.collection("paragraphs").onSnapshot((snapshot) => {
             paragraphs = [];
             snapshot.forEach((doc) => {
-                paragraphs.push({ id: doc.id, ...doc.data() });
+                paragraphs.push({ docId: doc.id, ...doc.data() });
             });
             renderParagraphs();
             loadStenoParagraphs();
             loadP5Paragraphs();
-        }, (error) => {
-            console.error("Firebase Paragraph Sync Error:", error);
-        });
+        }, (err) => console.error("Paragraph Sync Error:", err));
     }
 
     function toggleVisibility(inputId, iconId) {
         const input = document.getElementById(inputId);
         const icon = document.getElementById(iconId);
-        if (input.type === "password") { input.type = "text"; icon.innerText = "🙈"; } 
+        if (input.type === "password") { input.type = "text"; icon.innerText = "🙈"; }
         else { input.type = "password"; icon.innerText = "👁️"; }
     }
 
@@ -536,13 +426,15 @@
             return;
         }
 
-        const matchedStudent = students.find(s => s.studentId.trim() === idInput && s.password.trim() === passInput);
+        const matchedStudent = students.find(s => String(s.studentId).trim() === idInput && String(s.password).trim() === passInput);
         if (matchedStudent) {
             hideAllPages();
             currentUserRole = 'student';
-            document.getElementById('studentWelcome').innerText = `Welcome, ${matchedStudent.name} (Page 3)`;
+            document.getElementById('studentWelcome').innerText = `Welcome, ${matchedStudent.name}`;
             document.getElementById('studentDashboard').classList.remove('hidden');
-        } else { alert('Galat ID ya Password!'); }
+        } else {
+            alert('Galat ID ya Password!');
+        }
     }
 
     function logout() {
@@ -559,9 +451,8 @@
     }
 
     function backToDashboard() {
-        let audio = document.getElementById('dictationAudioPlayer');
-        if(audio) audio.pause();
-        stopP5Test();
+        const audio = document.getElementById('dictationAudioPlayer');
+        if (audio) audio.pause();
         hideAllPages();
         if (currentUserRole === 'owner') document.getElementById('ownerDashboard').classList.remove('hidden');
         else document.getElementById('studentDashboard').classList.remove('hidden');
@@ -585,10 +476,230 @@
         if (newId && newPass) {
             ownerCreds = { id: newId, pass: newPass };
             localStorage.setItem('app_owner_creds', JSON.stringify(ownerCreds));
-            alert('Owner ID & Password safaltapoorvak badal gaye hain!');
-        } else { alert('Kripya dono fields fill karein!'); }
+            alert('Owner ID & Password update ho gaye hain!');
+        } else {
+            alert('Kripya dono fields fill karein!');
+        }
     }
 
+    // ADD NEW STUDENT (Without Total Fee, with Monthly Fee + Date)
+    async function addStudent() {
+        const studentId = document.getElementById('stId').value.trim();
+        const password = document.getElementById('stPass').value.trim();
+        const name = document.getElementById('stName').value.trim();
+        const course = document.getElementById('stCourse').value.trim();
+        const contact = document.getElementById('stContact').value.trim();
+        const qualification = document.getElementById('stQual').value.trim();
+        const initialFee = parseFloat(document.getElementById('stInitialFee').value) || 0;
+        const feeDate = document.getElementById('stFeeDate').value || getTodayDate();
+
+        if (!studentId || !password || !name) {
+            alert('Student ID, Password aur Name zaroori hain!');
+            return;
+        }
+
+        const feeHistory = [];
+        if (initialFee > 0) {
+            feeHistory.push({
+                amount: initialFee,
+                date: feeDate,
+                type: 'Monthly Fee'
+            });
+        }
+
+        const newStudent = {
+            studentId,
+            password,
+            name,
+            course,
+            contact,
+            qualification,
+            feeHistory,
+            createdAt: Date.now()
+        };
+
+        if (isFirebaseActive && db) {
+            await db.collection("students").add(newStudent);
+        } else {
+            students.push({ docId: String(Date.now()), ...newStudent });
+            saveLocalFallback();
+            renderStudents();
+        }
+
+        document.getElementById('stId').value = '';
+        document.getElementById('stPass').value = '';
+        document.getElementById('stName').value = '';
+        document.getElementById('stCourse').value = '';
+        document.getElementById('stContact').value = '';
+        document.getElementById('stQual').value = '';
+        document.getElementById('stInitialFee').value = '';
+        document.getElementById('stFeeDate').value = getTodayDate();
+        alert('Student safaltapoorvak add ho gaya hai!');
+    }
+
+    // ADD MONTHLY FEE WITH DATE
+    async function addMonthlyFee(docId) {
+        const amountInput = document.getElementById(`monthlyFeeAmt_${docId}`);
+        const dateInput = document.getElementById(`monthlyFeeDate_${docId}`);
+
+        const amount = parseFloat(amountInput.value);
+        const dateVal = dateInput.value || getTodayDate();
+
+        if (!amount || amount <= 0) {
+            alert('Kripya sahi monthly fee amount daalein!');
+            return;
+        }
+
+        const targetStudent = students.find(s => s.docId === docId);
+        if (!targetStudent) return;
+
+        const updatedHistory = Array.isArray(targetStudent.feeHistory) ? [...targetStudent.feeHistory] : [];
+        updatedHistory.push({
+            amount,
+            date: dateVal,
+            type: 'Monthly Fee'
+        });
+
+        if (isFirebaseActive && db) {
+            await db.collection("students").doc(docId).update({ feeHistory: updatedHistory });
+        } else {
+            targetStudent.feeHistory = updatedHistory;
+            saveLocalFallback();
+            renderStudents();
+        }
+
+        amountInput.value = '';
+        alert(`₹${amount} monthly fee (${formatMonthLabel(dateVal)}) add ho gayi hai!`);
+    }
+
+    // OPEN EDIT MODAL (Loads existing student data)
+    function openEditStudentModal(docId) {
+        const st = students.find(s => s.docId === docId);
+        if (!st) return;
+
+        document.getElementById('editDocId').value = st.docId;
+        document.getElementById('editStId').value = st.studentId || '';
+        document.getElementById('editStPass').value = st.password || '';
+        document.getElementById('editStName').value = st.name || '';
+        document.getElementById('editStCourse').value = st.course || '';
+        document.getElementById('editStContact').value = st.contact || '';
+        document.getElementById('editStQual').value = st.qualification || '';
+
+        document.getElementById('editStudentModal').style.display = 'flex';
+    }
+
+    function closeEditModal() {
+        document.getElementById('editStudentModal').style.display = 'none';
+    }
+
+    // SAVE EDITED STUDENT (Updates same document instead of adding new)
+    async function saveEditedStudent() {
+        const docId = document.getElementById('editDocId').value;
+        const updatedData = {
+            studentId: document.getElementById('editStId').value.trim(),
+            password: document.getElementById('editStPass').value.trim(),
+            name: document.getElementById('editStName').value.trim(),
+            course: document.getElementById('editStCourse').value.trim(),
+            contact: document.getElementById('editStContact').value.trim(),
+            qualification: document.getElementById('editStQual').value.trim()
+        };
+
+        if (!updatedData.studentId || !updatedData.password || !updatedData.name) {
+            alert('ID, Password aur Name khali nahi reh sakte!');
+            return;
+        }
+
+        if (isFirebaseActive && db) {
+            await db.collection("students").doc(docId).update(updatedData);
+        } else {
+            const idx = students.findIndex(s => s.docId === docId);
+            if (idx !== -1) {
+                students[idx] = { ...students[idx], ...updatedData };
+                saveLocalFallback();
+                renderStudents();
+            }
+        }
+
+        closeEditModal();
+        alert('Student data update ho gaya hai!');
+    }
+
+    async function deleteSingleStudent(docId) {
+        if (!confirm('Kya aap is student ko delete karna chahte hain?')) return;
+        if (isFirebaseActive && db) {
+            await db.collection("students").doc(docId).delete();
+        } else {
+            students = students.filter(s => s.docId !== docId);
+            saveLocalFallback();
+            renderStudents();
+        }
+    }
+
+    async function deleteSelectedStudents() {
+        const checkedBoxes = document.querySelectorAll('.student-checkbox:checked');
+        if (checkedBoxes.length === 0) {
+            alert('Kripya pehle koi student select karein!');
+            return;
+        }
+        if (!confirm(`${checkedBoxes.length} selected students delete karein?`)) return;
+
+        for (const box of checkedBoxes) {
+            const docId = box.value;
+            if (isFirebaseActive && db) {
+                await db.collection("students").doc(docId).delete();
+            } else {
+                students = students.filter(s => s.docId !== docId);
+            }
+        }
+        if (!isFirebaseActive) {
+            saveLocalFallback();
+            renderStudents();
+        }
+    }
+
+    function toggleSelectAll(masterCheckbox) {
+        document.querySelectorAll('.student-checkbox').forEach(cb => {
+            cb.checked = masterCheckbox.checked;
+        });
+    }
+
+    function renderStudents() {
+        const tbody = document.getElementById('studentTableBody');
+        tbody.innerHTML = '';
+
+        students.forEach((st) => {
+            const history = Array.isArray(st.feeHistory) ? st.feeHistory : [];
+            const totalPaid = history.reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
+
+            const historyHtml = history.length
+                ? history.map(item => `<span class="fee-badge">₹${item.amount} — ${formatMonthLabel(item.date)}</span>`).join('<br>')
+                : '<em>No fee recorded</em>';
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><input type="checkbox" class="student-checkbox" value="${st.docId}"></td>
+                <td><b>ID:</b> ${st.studentId}<br><b>Pass:</b> ${st.password}</td>
+                <td><b>${st.name}</b></td>
+                <td>${st.course || '-'}</td>
+                <td>${st.contact || '-'}</td>
+                <td>${st.qualification || '-'}</td>
+                <td><b>₹${totalPaid}</b></td>
+                <td>
+                    <input type="number" id="monthlyFeeAmt_${st.docId}" placeholder="Amount ₹" style="width:95px; padding:4px; margin-bottom:4px;"><br>
+                    <input type="date" id="monthlyFeeDate_${st.docId}" value="${getTodayDate()}" style="width:125px; padding:3px; margin-bottom:4px;"><br>
+                    <button class="btn-success small-btn" onclick="addMonthlyFee('${st.docId}')">+ Add Fee</button>
+                </td>
+                <td>${historyHtml}</td>
+                <td>
+                    <button class="btn-warning small-btn" onclick="openEditStudentModal('${st.docId}')">Edit</button>
+                    <button class="btn-danger small-btn" onclick="deleteSingleStudent('${st.docId}')">Delete</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    // PARAGRAPHS & AUDIO
     function updateOwnerTypingFont() {
         const selectedFont = document.getElementById('ownerParaFontSelect').value;
         document.getElementById('paraContent').className = 'custom-editor ' + selectedFont;
@@ -598,341 +709,149 @@
         document.getElementById(elementId).className = 'custom-editor ' + fontClass;
     }
 
-    // LIVE VOICE RECORDING FUNCTIONS FOR OWNER
     async function startLiveRecording() {
         recordedAudioChunks = [];
         try {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             mediaRecorder = new MediaRecorder(stream);
-            
-            mediaRecorder.ondataavailable = event => {
-                if (event.data.size > 0) {
-                    recordedAudioChunks.push(event.data);
-                }
-            };
-
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedAudioChunks.push(e.data); };
             mediaRecorder.onstop = () => {
                 const audioBlob = new Blob(recordedAudioChunks, { type: 'audio/mp3' });
-                const audioUrl = URL.createObjectURL(audioBlob);
-                
-                const previewPlayer = document.getElementById('recordedAudioPreview');
-                previewPlayer.src = audioUrl;
-                previewPlayer.style.display = 'block';
-
+                const preview = document.getElementById('recordedAudioPreview');
+                preview.src = URL.createObjectURL(audioBlob);
+                preview.style.display = 'block';
                 const reader = new FileReader();
                 reader.readAsDataURL(audioBlob);
                 reader.onloadend = () => {
-                    generatedAudioBase64 = reader.result;
-                    document.getElementById('paraAudioUrl').value = generatedAudioBase64;
-                    document.getElementById('recordingStatus').innerText = 'Status: Audio Recorded & Saved Successfully!';
+                    document.getElementById('paraAudioUrl').value = reader.result;
+                    document.getElementById('recordingStatus').innerText = 'Status: Recorded & Attached!';
                 };
             };
-
             mediaRecorder.start();
-            document.getElementById('recordingStatus').innerText = 'Status: Recording in progress...';
+            document.getElementById('recordingStatus').innerText = 'Status: Recording...';
         } catch (err) {
-            alert('Microphone permission denied or not supported in this browser!');
-            console.error(err);
+            alert('Microphone permission nahi mili!');
         }
     }
 
     function stopLiveRecording() {
         if (mediaRecorder && mediaRecorder.state !== 'inactive') {
             mediaRecorder.stop();
-            document.getElementById('recordingStatus').innerText = 'Status: Stopped & Linked to Audio URL field.';
+            document.getElementById('recordingStatus').innerText = 'Status: Stopped.';
         }
     }
 
-    function addStudent() {
-        const stId = document.getElementById('stId').value.trim();
-        const stPass = document.getElementById('stPass').value.trim();
-        const stName = document.getElementById('stName').value.trim();
-        const stCourse = document.getElementById('stCourse').value.trim();
-        const stContact = document.getElementById('stContact').value.trim();
-        const stQual = document.getElementById('stQual').value.trim();
-        const stTotalFee = parseFloat(document.getElementById('stTotalFee').value) || 0;
-        const stPaidFee = parseFloat(document.getElementById('stPaidFee').value) || 0;
-
-        if (!stId || !stPass || !stName) { alert('ID, Password aur Name jaroori hain!'); return; }
-
-        const newStudent = {
-            studentId: stId, password: stPass, name: stName,
-            course: stCourse, contact: stContact, qualification: stQual, totalFee: stTotalFee,
-            feeHistory: stPaidFee > 0 ? [{ amount: stPaidFee, date: new Date().toLocaleDateString() }] : []
-        };
-
-        if (isFirebaseActive && db) {
-            db.collection("students").add(newStudent).then(() => {
-                alert('Student Firebase Live Database me safaltapoorvak add ho gaya!');
-                clearStudentForm();
-            }).catch(error => {
-                console.error("Firebase Add Student Error:", error);
-                alert('Firebase Error: Student add nahi ho saka. Console check karein.');
-            });
-        } else {
-            alert('Firebase active nahi hai!');
-        }
-    }
-
-    function clearStudentForm() {
-        document.getElementById('stId').value = '';
-        document.getElementById('stPass').value = '';
-        document.getElementById('stName').value = '';
-        document.getElementById('stCourse').value = '';
-        document.getElementById('stContact').value = '';
-        document.getElementById('stQual').value = '';
-        document.getElementById('stTotalFee').value = '';
-        document.getElementById('stPaidFee').value = '';
-    }
-
-    function renderStudents() {
-        const tbody = document.getElementById('studentTableBody');
-        tbody.innerHTML = '';
-        students.forEach(s => {
-            let paidSum = (s.feeHistory || []).reduce((a, b) => a + b.amount, 0);
-            let dueFee = s.totalFee - paidSum;
-            let currentId = s.id || s.studentId;
-
-            tbody.innerHTML += `
-                <tr>
-                    <td><input type="checkbox" class="stCheck" value="${currentId}"></td>
-                    <td><div class="photo-preview"></div></td>
-                    <td><b>${s.studentId}</b><br><small>${s.password}</small></td>
-                    <td>${s.name}</td>
-                    <td>${s.course || '-'}</td>
-                    <td>${s.contact || '-'}</td>
-                    <td>${s.qualification || '-'}</td>
-                    <td>Total: ₹${s.totalFee || 0}<br><span class="fee-badge">Due: ₹${dueFee}</span></td>
-                    <td><button class="btn-success" onclick="addFeePrompt('${currentId}')">+ Fee</button></td>
-                    <td><small>${(s.feeHistory || []).map(f => `₹${f.amount} (${f.date})`).join('<br>')}</small></td>
-                    <td>
-                        <button class="btn-warning" style="padding: 3px 8px; font-size: 11px; margin-bottom: 4px;" onclick="openEditModal('${currentId}')">Edit</button><br>
-                        <button class="btn-danger" style="padding: 3px 8px; font-size: 11px;" onclick="deleteStudent('${currentId}')">Delete</button>
-                    </td>
-                </tr>
-            `;
-        });
-    }
-
-    function openEditModal(id) {
-        const st = students.find(s => (s.id === id || s.studentId === id));
-        if (!st) return;
-
-        document.getElementById('editDocId').value = id;
-        document.getElementById('editStId').value = st.studentId;
-        document.getElementById('editStPass').value = st.password;
-        document.getElementById('editStName').value = st.name;
-        document.getElementById('editStCourse').value = st.course || '';
-        document.getElementById('editStContact').value = st.contact || '';
-        document.getElementById('editStQual').value = st.qualification || '';
-        document.getElementById('editStTotalFee').value = st.totalFee || 0;
-
-        document.getElementById('editStudentModal').style.display = 'flex';
-    }
-
-    function closeEditModal() {
-        document.getElementById('editStudentModal').style.display = 'none';
-    }
-
-    function saveEditedStudent() {
-        const id = document.getElementById('editDocId').value;
-        const updatedData = {
-            studentId: document.getElementById('editStId').value.trim(),
-            password: document.getElementById('editStPass').value.trim(),
-            name: document.getElementById('editStName').value.trim(),
-            course: document.getElementById('editStCourse').value.trim(),
-            contact: document.getElementById('editStContact').value.trim(),
-            qualification: document.getElementById('editStQual').value.trim(),
-            totalFee: parseFloat(document.getElementById('editStTotalFee').value) || 0
-        };
-
-        if (isFirebaseActive && db) {
-            db.collection("students").doc(id).update(updatedData).then(() => {
-                alert('Student data successfully updated!');
-                closeEditModal();
-            }).catch(err => {
-                alert('Update failed: ' + err.message);
-            });
-        }
-    }
-
-    function deleteStudent(id) {
-        if (isFirebaseActive && db) {
-            db.collection("students").doc(id).delete().then(() => {
-                alert('Student deleted successfully!');
-            }).catch(err => {
-                alert('Delete failed: ' + err.message);
-            });
-        }
-    }
-
-    function deleteSelectedStudents() {
-        const selected = Array.from(document.querySelectorAll('.stCheck:checked')).map(c => c.value);
-        if (isFirebaseActive && db) {
-            selected.forEach(id => db.collection("students").doc(id).delete());
-            alert('Selected students deleted!');
-        }
-    }
-
-    function toggleSelectAll(master) {
-        document.querySelectorAll('.stCheck').forEach(c => c.checked = master.checked);
-    }
-
-    function addFeePrompt(id) {
-        const amt = parseFloat(prompt('Kitni fee jama karni hai?'));
-        if (amt && amt > 0) {
-            let st = students.find(s => s.id === id || s.studentId === id);
-            let updatedHistory = [...(st.feeHistory || []), { amount: amt, date: new Date().toLocaleDateString() }];
-            
-            if (isFirebaseActive && db) {
-                db.collection("students").doc(id).update({ feeHistory: updatedHistory }).then(() => {
-                    alert('Fee updated successfully!');
-                });
-            }
-        }
-    }
-
-    function saveParagraph() {
+    async function saveParagraph() {
         const editId = document.getElementById('editParagraphId').value;
-        const cat = document.getElementById('paraCategory').value;
-        const title = document.getElementById('paraTitle').value.trim();
-        const content = document.getElementById('paraContent').value.trim();
-        const audioUrl = document.getElementById('paraAudioUrl').value.trim();
+        const category = document.getElementById('paraCategory').value;
         const font = document.getElementById('ownerParaFontSelect').value;
+        const title = document.getElementById('paraTitle').value.trim();
+        const audioUrl = document.getElementById('paraAudioUrl').value.trim();
+        const content = document.getElementById('paraContent').value.trim();
 
-        if (!title || !content) { alert('Title aur Content bharein!'); return; }
-
-        const paraData = { category: cat, title, content, audioUrl, font };
-
-        if (editId) {
-            if (isFirebaseActive && db) {
-                db.collection("paragraphs").doc(editId).update(paraData).then(() => {
-                    alert('Paragraph safaltapoorvak update ho gaya!');
-                    resetParagraphForm();
-                });
-            }
-        } else {
-            if (isFirebaseActive && db) {
-                db.collection("paragraphs").add(paraData).then(() => {
-                    alert('Paragraph & Audio Live Database me save ho gaya!');
-                    resetParagraphForm();
-                });
-            }
+        if (!title || !content) {
+            alert('Title aur Content zaroori hain!');
+            return;
         }
+
+        const paraData = { category, font, title, audioUrl, content };
+
+        if (isFirebaseActive && db) {
+            if (editId) await db.collection("paragraphs").doc(editId).update(paraData);
+            else await db.collection("paragraphs").add(paraData);
+        } else {
+            if (editId) {
+                const i = paragraphs.findIndex(p => p.docId === editId);
+                if (i !== -1) paragraphs[i] = { ...paragraphs[i], ...paraData };
+            } else {
+                paragraphs.push({ docId: String(Date.now()), ...paraData });
+            }
+            saveLocalFallback();
+            renderParagraphs();
+            loadStenoParagraphs();
+            loadP5Paragraphs();
+        }
+
+        resetParagraphForm();
+        alert('Paragraph save ho gaya!');
     }
 
-    function editParagraph(id) {
-        const p = paragraphs.find(item => item.id.toString() === id.toString());
+    function editParagraph(docId) {
+        const p = paragraphs.find(item => item.docId === docId);
         if (!p) return;
-
-        document.getElementById('editParagraphId').value = p.id;
+        document.getElementById('editParagraphId').value = p.docId;
         document.getElementById('paraCategory').value = p.category;
-        document.getElementById('paraTitle').value = p.title;
-        document.getElementById('paraContent').value = p.content;
-        document.getElementById('paraAudioUrl').value = p.audioUrl || '';
         document.getElementById('ownerParaFontSelect').value = p.font || 'font-mangal';
-        document.getElementById('paraContent').className = 'custom-editor ' + (p.font || 'font-mangal');
-
-        document.getElementById('paraFormTitle').innerText = 'Task Bar: Edit Paragraph & Audio';
-        document.getElementById('saveParaBtn').innerText = 'Update Paragraph';
-        document.getElementById('saveParaBtn').className = 'btn-warning';
+        document.getElementById('paraTitle').value = p.title;
+        document.getElementById('paraAudioUrl').value = p.audioUrl || '';
+        document.getElementById('paraContent').value = p.content;
+        document.getElementById('paraFormTitle').innerText = 'Edit Paragraph';
         document.getElementById('cancelEditParaBtn').classList.remove('hidden');
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function resetParagraphForm() {
         document.getElementById('editParagraphId').value = '';
         document.getElementById('paraTitle').value = '';
-        document.getElementById('paraContent').value = '';
         document.getElementById('paraAudioUrl').value = '';
-        document.getElementById('recordedAudioPreview').style.display = 'none';
-        document.getElementById('recordingStatus').innerText = 'Status: Idle';
-
+        document.getElementById('paraContent').value = '';
         document.getElementById('paraFormTitle').innerText = 'Task Bar: Add Paragraph & Audio Link / Record';
-        document.getElementById('saveParaBtn').innerText = 'Save Paragraph & Audio';
-        document.getElementById('saveParaBtn').className = 'btn-success';
         document.getElementById('cancelEditParaBtn').classList.add('hidden');
+    }
+
+    async function deleteParagraph(docId) {
+        if (!confirm('Is paragraph ko delete karein?')) return;
+        if (isFirebaseActive && db) {
+            await db.collection("paragraphs").doc(docId).delete();
+        } else {
+            paragraphs = paragraphs.filter(p => p.docId !== docId);
+            saveLocalFallback();
+            renderParagraphs();
+            loadStenoParagraphs();
+            loadP5Paragraphs();
+        }
     }
 
     function renderParagraphs() {
         const tbody = document.getElementById('paragraphTableBody');
         tbody.innerHTML = '';
         paragraphs.forEach(p => {
-            tbody.innerHTML += `
-                <tr>
-                    <td>${p.category}</td>
-                    <td>${p.title}</td>
-                    <td><small>${p.audioUrl ? 'Audio Attached/Recorded' : 'No Audio'}</small></td>
-                    <td>
-                        <button class="btn-warning" style="padding: 3px 8px; font-size: 11px; margin-bottom: 4px;" onclick="editParagraph('${p.id}')">Edit</button><br>
-                        <button class="btn-danger" style="padding: 3px 8px; font-size: 11px;" onclick="deleteParagraph('${p.id}')">Remove</button>
-                    </td>
-                </tr>
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${p.category}</td>
+                <td><b>${p.title}</b></td>
+                <td>${p.audioUrl ? (p.audioUrl.startsWith('data:audio') ? 'Recorded Audio' : p.audioUrl) : 'No Audio'}</td>
+                <td>
+                    <button class="btn-warning small-btn" onclick="editParagraph('${p.docId}')">Edit</button>
+                    <button class="btn-danger small-btn" onclick="deleteParagraph('${p.docId}')">Delete</button>
+                </td>
             `;
+            tbody.appendChild(tr);
         });
-    }
-
-    function deleteParagraph(id) {
-        if (isFirebaseActive && db) {
-            db.collection("paragraphs").doc(id).delete().then(() => {
-                alert('Paragraph deleted successfully!');
-            });
-        }
-    }
-
-    function populateP5TimeDropdown() {
-        const select = document.getElementById('p5TimeSelect');
-        if(select) {
-            select.innerHTML = '';
-            for (let m = 1; m <= 60; m++) {
-                select.innerHTML += `<option value="${m}">${m} Minute${m > 1 ? 's' : ''}</option>`;
-            }
-            select.value = "10";
-        }
     }
 
     function loadStenoParagraphs() {
         const select = document.getElementById('stenoParaSelect');
-        if(!select) return;
         select.innerHTML = '<option value="">-- Choose Dictation Audio --</option>';
         paragraphs.filter(p => p.category === 'Hindi Steno').forEach(p => {
-            select.innerHTML += `<option value="${p.id}">${p.title}</option>`;
-        });
-    }
-
-    function loadP5Paragraphs() {
-        const select = document.getElementById('p5ParaSelect');
-        if(!select) return;
-        select.innerHTML = '<option value="">-- Choose Paragraph --</option>';
-        paragraphs.filter(p => p.category === 'Hindi Typing').forEach(p => {
-            select.innerHTML += `<option value="${p.id}">${p.title}</option>`;
+            const opt = document.createElement('option');
+            opt.value = p.docId;
+            opt.textContent = p.title;
+            select.appendChild(opt);
         });
     }
 
     function loadSelectedStenoPara() {
-        const paraId = document.getElementById('stenoParaSelect').value;
-        const p = paragraphs.find(item => item.id.toString() === paraId.toString());
+        const docId = document.getElementById('stenoParaSelect').value;
+        const p = paragraphs.find(item => item.docId === docId);
         const audioPlayer = document.getElementById('dictationAudioPlayer');
-        
-        if (p) {
-            currentStenoActiveContent = p.content;
-            if (p.audioUrl) {
-                audioPlayer.src = p.audioUrl;
-                audioPlayer.load();
-                changeAudioPlaybackSpeed();
-            } else {
-                audioPlayer.src = '';
-                alert('Is paragraph ke sath koi audio nahi judi hai!');
-            }
-            
-            const targetFont = p.font || 'font-mangal';
-            document.getElementById('p4ReTypeArea').className = 'custom-editor ' + targetFont;
-            document.getElementById('stenoFontSelect').value = targetFont;
-        } else {
-            audioPlayer.src = '';
+        if (!p) {
             currentStenoActiveContent = '';
+            audioPlayer.src = '';
+            return;
         }
+        currentStenoActiveContent = p.content || '';
+        audioPlayer.src = p.audioUrl || '';
+        changeAudioPlaybackSpeed();
     }
 
     function changeAudioPlaybackSpeed() {
@@ -941,200 +860,51 @@
         audioPlayer.playbackRate = speedRate;
     }
 
-    function loadSelectedP5Para() {
-        const paraId = document.getElementById('p5ParaSelect').value;
-        const p = paragraphs.find(item => item.id.toString() === paraId.toString());
-        if (p) {
-            currentP5ActiveText = p.content;
-            renderP5InteractiveWords(currentP5ActiveText);
-            
-            const targetFont = p.font || 'font-mangal';
-            document.getElementById('p5DictationText').className = 'dictation-display-box ' + targetFont;
-            document.getElementById('p5TypingArea').className = 'custom-editor ' + targetFont;
-            document.getElementById('p5FontSelect').value = targetFont;
-            updateP5TimerHighlight();
-            stopP5Test();
-        }
-    }
-
-    function updateP5TimerHighlight() {
-        const min = parseInt(document.getElementById('p5TimeSelect').value) || 1;
-        document.getElementById('p5TimerDisplay').innerText = `Time: ${min}:00`;
-    }
-
-    function applyWordLimitToP5Para() {
-        if (!currentP5ActiveText) return;
-        const limitVal = document.getElementById('p5WordLimitSelect').value;
-        let words = cleanAndSplitWords(currentP5ActiveText);
-        if (limitVal !== 'all') {
-            words = words.slice(0, parseInt(limitVal));
-        }
-        renderP5InteractiveWords(words.join(' '));
-    }
-
-    function renderP5InteractiveWords(text) {
-        const container = document.getElementById('p5DictationText');
-        container.innerHTML = '';
-        currentP5WordsList = cleanAndSplitWords(text);
-        currentP5WordsList.forEach((word, index) => {
-            container.innerHTML += `<span id="p5-word-${index}" class="steno-word">${word}</span> `;
-        });
-    }
-
-    function handleP5LiveTyping() {
-        if (!currentP5ActiveText) { alert('Kripya pehle paragraph select karein!'); document.getElementById('p5TypingArea').value = ''; return; }
-        
-        if (!p5TestStarted) {
-            p5TestStarted = true;
-            p5ElapsedSeconds = 0;
-            const min = parseInt(document.getElementById('p5TimeSelect').value) || 1;
-            p5TotalSecondsAllowed = min * 60;
-            document.getElementById('p5ResultBox').classList.add('hidden');
-
-            p5TimerInterval = setInterval(() => {
-                p5ElapsedSeconds++;
-                let remaining = p5TotalSecondsAllowed - p5ElapsedSeconds;
-                if (remaining >= 0) {
-                    let m = Math.floor(remaining / 60);
-                    let s = remaining % 60;
-                    document.getElementById('p5TimerDisplay').innerText = `Time: ${m}:${s < 10 ? '0' : ''}${s}`;
-                } else {
-                    stopP5Test();
-                    calculateP5Accuracy();
-                    alert('Test Time Samapt Ho Gaya!');
-                }
-            }, 1000);
-        }
-
-        const typedWords = cleanAndSplitWords(document.getElementById('p5TypingArea').value);
-        const currentIndex = typedWords.length - 1;
-
-        document.querySelectorAll('#p5DictationText .steno-word').forEach(el => el.classList.remove('highlight'));
-        if (currentIndex >= 0 && currentIndex < currentP5WordsList.length) {
-            let targetSpan = document.getElementById(`p5-word-${currentIndex}`);
-            if (targetSpan) {
-                targetSpan.classList.add('highlight');
-                targetSpan.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }
-    }
-
-    function submitP5TestManually() {
-        if (!p5TestStarted) { alert('Pehle typing area me type karna shuru karein!'); return; }
-        stopP5Test();
-        calculateP5Accuracy();
-    }
-
-    function stopP5Test() {
-        if (p5TimerInterval) clearInterval(p5TimerInterval);
-        p5TestStarted = false;
-        document.querySelectorAll('#p5DictationText .steno-word').forEach(el => el.classList.remove('highlight'));
-    }
-
     function calculateStenoAccuracy() {
-        if (!currentStenoActiveContent) { alert('Kripya pehle Column 1 se dictation audio select karein!'); return; }
-        
+        if (!currentStenoActiveContent) {
+            alert('Kripya pehle Column 1 se dictation audio select karein!');
+            return;
+        }
         const origWords = cleanAndSplitWords(currentStenoActiveContent);
-        const retypedText = document.getElementById('p4ReTypeArea').value;
-        const userWords = cleanAndSplitWords(retypedText);
+        const typedText = document.getElementById('p4ReTypeArea').value;
+        const userWords = cleanAndSplitWords(typedText);
 
         let correctCount = 0;
-        let errorDetailsHTML = '';
-        let mistakes = 0;
-        const activeFontClass = document.getElementById('stenoFontSelect').value;
-
-        let checkLength = Math.min(origWords.length, userWords.length);
-
-        for (let idx = 0; idx < checkLength; idx++) {
-            let typedWord = userWords[idx];
-            let origWord = origWords[idx];
-            let cleanOrig = origWord.replace(/[|.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").trim();
-            let cleanTyped = typedWord.replace(/[|.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").trim();
-
-            if (cleanTyped === cleanOrig) {
-                correctCount++;
-            } else {
-                mistakes++;
-                errorDetailsHTML += `<div style="margin-bottom: 6px; border-bottom: 1px dashed #ddd; padding-bottom: 4px;">
-                    Word #${idx + 1}: Sahi Shabad [<b class="${activeFontClass}" style="font-size:16px;">${origWord}</b>] 
-                    <span style="color: #666;">-> Aapne likha [<b class="${activeFontClass}" style="font-size:16px; color:#dc3545;">${typedWord}</b>]</span>
-                </div>`;
-            }
+        const checkLen = Math.min(origWords.length, userWords.length);
+        for (let i = 0; i < checkLen; i++) {
+            const cOrig = origWords[i].replace(/[|.,\/#!$%\^&\*;:{}=\-_`~()।]/g, "").trim();
+            const cTyped = userWords[i].replace(/[|.,\/#!$%\^&\*;:{}=\-_`~()।]/g, "").trim();
+            if (cOrig === cTyped) correctCount++;
         }
 
-        let skippedWords = origWords.length - userWords.length;
-        if (skippedWords > 0) { mistakes += skippedWords; }
-
-        let totalTyped = userWords.length;
-        let accuracy = origWords.length > 0 ? ((correctCount / origWords.length) * 100).toFixed(2) : 0;
+        const mistakes = Math.max(origWords.length, userWords.length) - correctCount;
+        const accuracy = origWords.length > 0 ? ((correctCount / origWords.length) * 100).toFixed(2) : 0;
 
         document.getElementById('p4ResultBox').classList.remove('hidden');
         document.getElementById('p4ResultDetails').innerHTML = `
             <p><b>Total Paragraph Words:</b> ${origWords.length}</p>
-            <p><b>Total Typed Words:</b> ${totalTyped}</p>
+            <p><b>Typed Words:</b> ${userWords.length}</p>
             <p><b>Correct Words:</b> ${correctCount}</p>
-            <p><b>Mistakes:</b> ${mistakes} ${skippedWords > 0 ? `(${skippedWords} words skipped)` : ''}</p>
-            <p><b>Accuracy:</b> <span style="color: ${accuracy > 80 ? 'green' : 'red'}; font-weight:bold;">${accuracy}%</span></p>
-            <p><b>Detailed Mistakes Breakdown (Selected Font Applied):</b></p>
-            <div class="error-list">${errorDetailsHTML || '<i style="color: green;">Koi galti nahi hai! Excellent steno typing!</i>'}</div>
+            <p><b>Mistakes:</b> ${mistakes}</p>
+            <p><b>Accuracy:</b> ${accuracy}%</p>
         `;
     }
 
-    function calculateP5Accuracy() {
-        stopP5Test();
-        if (!currentP5ActiveText) { alert('Kripya pehle paragraph select karein!'); return; }
+    function loadP5Paragraphs() {
+        const select = document.getElementById('p5ParaSelect');
+        select.innerHTML = '<option value="">-- Choose Paragraph --</option>';
+        paragraphs.filter(p => p.category === 'Hindi Typing').forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.docId;
+            opt.textContent = p.title;
+            select.appendChild(opt);
+        });
+    }
 
-        const origWords = currentP5WordsList;
-        const typedText = document.getElementById('p5TypingArea').value;
-        const userWords = cleanAndSplitWords(typedText);
-
-        let correctCount = 0;
-        let errorDetailsHTML = '';
-        let mistakes = 0;
-        let skippedWords = 0;
-        const activeFontClass = document.getElementById('p5FontSelect').value;
-
-        let checkLength = Math.min(origWords.length, userWords.length);
-
-        for (let idx = 0; idx < checkLength; idx++) {
-            let typedWord = userWords[idx];
-            let origWord = origWords[idx];
-            let cleanOrig = origWord.replace(/[|.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").trim();
-            let cleanTyped = typedWord.replace(/[|.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").trim();
-
-            if (cleanTyped === cleanOrig) {
-                correctCount++;
-            } else {
-                mistakes++;
-                errorDetailsHTML += `<div style="margin-bottom: 6px; border-bottom: 1px dashed #ddd; padding-bottom: 4px;">
-                    Word #${idx + 1}: Sahi Shabad [<b class="${activeFontClass}" style="font-size:16px;">${origWord}</b>] 
-                    <span style="color: #666;">-> Aapne likha [<b class="${activeFontClass}" style="font-size:16px; color:#dc3545;">${typedWord}</b>]</span>
-                </div>`;
-            }
-        }
-
-        skippedWords = origWords.length - userWords.length;
-        if (skippedWords > 0) { mistakes += skippedWords; }
-
-        let totalTyped = userWords.length;
-        let timeInMinutes = Math.max(1, p5ElapsedSeconds) / 60;
-        
-        let grossSpeed = (totalTyped / timeInMinutes).toFixed(2);
-        let netSpeed = Math.max(0, (correctCount / timeInMinutes)).toFixed(2);
-        let accuracy = origWords.length > 0 ? ((correctCount / origWords.length) * 100).toFixed(2) : 0;
-
-        document.getElementById('p5ResultBox').classList.remove('hidden');
-        document.getElementById('p5ResultDetails').innerHTML = `
-            <p><b>Total Paragraph Words:</b> ${origWords.length}</p>
-            <p><b>Total Typed Words:</b> ${totalTyped}</p>
-            <p><b>Correct Words:</b> ${correctCount}</p>
-            <p><b>Mistakes:</b> ${mistakes} ${skippedWords > 0 ? `(${skippedWords} words skipped)` : ''}</p>
-            <p><b>Gross Speed:</b> <span style="color: #007bff; font-weight:bold;">${grossSpeed} WPM</span></p>
-            <p><b>Net Speed:</b> <span style="color: #28a745; font-weight:bold;">${netSpeed} WPM</span></p>
-            <p><b>Accuracy:</b> <span style="color: ${accuracy > 80 ? 'green' : 'red'}; font-weight:bold;">${accuracy}%</span></p>
-            <p><b>Detailed Mistakes Breakdown (Selected Font Applied):</b></p>
-            <div class="error-list">${errorDetailsHTML || '<i style="color: green;">Koi galti nahi hai! Excellent typing!</i>'}</div>
-        `;
+    function loadSelectedP5Para() {
+        const docId = document.getElementById('p5ParaSelect').value;
+        const p = paragraphs.find(item => item.docId === docId);
+        document.getElementById('p5DictationText').innerText = p ? p.content : 'Paragraph select karein...';
     }
 </script>
 </body>
