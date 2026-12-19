@@ -143,10 +143,8 @@
             <div>
                 <label>Category</label>
                 <select id="paraCategory">
-                    <option value="Hindi Steno">Column 1: Hindi Steno</option>
-                    <option value="Hindi Typing">Column 2: Hindi Typing</option>
-                    <option value="English Steno">Column 3: English Steno</option>
-                    <option value="English Typing">Column 4: English Typing</option>
+                    <option value="Hindi Both">Hindi (Steno & Typing)</option>
+                    <option value="English Both">English (Steno & Typing)</option>
                 </select>
             </div>
             <div>
@@ -290,9 +288,45 @@
         <button style="width:auto;" onclick="backToDashboard()">Back to Dashboard</button>
     </div>
     <div class="page-box">
-        <select id="p5ParaSelect" onchange="loadSelectedP5Para()"><option value="">-- Choose Paragraph --</option></select>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <select id="p5ParaSelect" style="flex:1; min-width:200px;" onchange="loadSelectedP5Para()"><option value="">-- Choose Paragraph --</option></select>
+            <select id="p5TimerSelect" style="width:auto;" onchange="resetP5Timer()">
+                <option value="1">1 Min</option>
+                <option value="2">2 Min</option>
+                <option value="3">3 Min</option>
+                <option value="4">4 Min</option>
+                <option value="5" selected>5 Min</option>
+                <option value="6">6 Min</option>
+                <option value="7">7 Min</option>
+                <option value="8">8 Min</option>
+                <option value="9">9 Min</option>
+                <option value="10">10 Min</option>
+                <option value="11">11 Min</option>
+                <option value="12">12 Min</option>
+                <option value="13">13 Min</option>
+                <option value="14">14 Min</option>
+                <option value="15">15 Min</option>
+                <option value="16">16 Min</option>
+                <option value="17">17 Min</option>
+                <option value="18">18 Min</option>
+                <option value="19">19 Min</option>
+                <option value="20">20 Min</option>
+                <option value="21">21 Min</option>
+                <option value="22">22 Min</option>
+                <option value="23">23 Min</option>
+                <option value="24">24 Min</option>
+                <option value="25">25 Min</option>
+                <option value="26">26 Min</option>
+                <option value="27">27 Min</option>
+                <option value="28">28 Min</option>
+                <option value="29">29 Min</option>
+                <option value="30">30 Min</option>
+            </select>
+            <span id="p5TimerDisplay" style="font-weight:bold; font-size:15px; color:#d9534f; background:#fff; padding:6px 12px; border:1px solid #ccc; border-radius:5px;">05:00</span>
+            <button type="button" class="btn-warning small-btn" style="margin-top:0;" onclick="resetP5Timer()">Reset Timer</button>
+        </div>
         <div id="p5DictationText" class="dictation-display-box font-mangal" style="margin-top:10px;"><em>Paragraph select karein...</em></div>
-        <textarea id="p5TypingArea" class="custom-editor font-mangal" rows="6" style="margin-top:10px;" placeholder="Yahan type karein..."></textarea>
+        <textarea id="p5TypingArea" class="custom-editor font-mangal" rows="6" style="margin-top:10px;" placeholder="Yahan type karein..." oninput="startP5TimerOnType()"></textarea>
     </div>
 </div>
 
@@ -381,6 +415,19 @@
         return text.trim().replace(/\s+/g, ' ').split(' ').filter(w => w.length > 0);
     }
 
+    function matchesCategory(p, targetCat) {
+        if (Array.isArray(p.categories)) {
+            return p.categories.includes(targetCat);
+        }
+        if (p.category === 'Hindi Both') {
+            return targetCat === 'Hindi Steno' || targetCat === 'Hindi Typing';
+        }
+        if (p.category === 'English Both') {
+            return targetCat === 'English Steno' || targetCat === 'English Typing';
+        }
+        return p.category === targetCat;
+    }
+
     window.onload = function() {
         document.getElementById('stFeeDate').value = getTodayDate();
         if (isFirebaseActive && db) {
@@ -465,6 +512,7 @@
     function backToDashboard() {
         const audio = document.getElementById('dictationAudioPlayer');
         if (audio) audio.pause();
+        if (typeof resetP5Timer === 'function') resetP5Timer();
         hideAllPages();
         if (currentUserRole === 'owner') document.getElementById('ownerDashboard').classList.remove('hidden');
         else document.getElementById('studentDashboard').classList.remove('hidden');
@@ -821,7 +869,13 @@
             return;
         }
 
-        const paraData = { category, font, title, audioUrl, content };
+        const categories = category === 'Hindi Both'
+            ? ['Hindi Steno', 'Hindi Typing']
+            : category === 'English Both'
+                ? ['English Steno', 'English Typing']
+                : [category];
+
+        const paraData = { category, categories, font, title, audioUrl, content };
 
         if (isFirebaseActive && db) {
             if (editId) await db.collection("paragraphs").doc(editId).update(paraData);
@@ -847,7 +901,11 @@
         const p = paragraphs.find(item => item.docId === docId);
         if (!p) return;
         document.getElementById('editParagraphId').value = p.docId;
-        document.getElementById('paraCategory').value = p.category;
+        document.getElementById('paraCategory').value = matchesCategory(p, 'Hindi Steno')
+            ? 'Hindi Both'
+            : matchesCategory(p, 'English Steno')
+                ? 'English Both'
+                : p.category;
         document.getElementById('ownerParaFontSelect').value = p.font || 'font-mangal';
         document.getElementById('paraTitle').value = p.title;
         document.getElementById('paraAudioUrl').value = p.audioUrl || '';
@@ -882,9 +940,14 @@
         const tbody = document.getElementById('paragraphTableBody');
         tbody.innerHTML = '';
         paragraphs.forEach(p => {
+            const catLabel = matchesCategory(p, 'Hindi Steno')
+                ? 'Hindi (Steno & Typing)'
+                : matchesCategory(p, 'English Steno')
+                    ? 'English (Steno & Typing)'
+                    : p.category;
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td>${p.category}</td>
+                <td>${catLabel}</td>
                 <td><b>${p.title}</b></td>
                 <td>${p.audioUrl ? (p.audioUrl.startsWith('data:audio') ? 'Recorded Audio' : p.audioUrl) : 'No Audio'}</td>
                 <td>
@@ -899,7 +962,7 @@
     function loadStenoParagraphs() {
         const select = document.getElementById('stenoParaSelect');
         select.innerHTML = '<option value="">-- Choose Dictation Audio --</option>';
-        paragraphs.filter(p => p.category === 'Hindi Steno').forEach(p => {
+        paragraphs.filter(p => matchesCategory(p, 'Hindi Steno')).forEach(p => {
             const opt = document.createElement('option');
             opt.value = p.docId;
             opt.textContent = p.title;
@@ -960,7 +1023,7 @@
     function loadP5Paragraphs() {
         const select = document.getElementById('p5ParaSelect');
         select.innerHTML = '<option value="">-- Choose Paragraph --</option>';
-        paragraphs.filter(p => p.category === 'Hindi Typing').forEach(p => {
+        paragraphs.filter(p => matchesCategory(p, 'Hindi Typing')).forEach(p => {
             const opt = document.createElement('option');
             opt.value = p.docId;
             opt.textContent = p.title;
@@ -968,10 +1031,50 @@
         });
     }
 
+    let p5TimerInterval = null;
+    let p5RemainingSeconds = 300;
+    let p5TimerRunning = false;
+
+    function formatP5Time(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+    }
+
+    function resetP5Timer() {
+        clearInterval(p5TimerInterval);
+        p5TimerInterval = null;
+        p5TimerRunning = false;
+        const mins = parseInt(document.getElementById('p5TimerSelect').value, 10) || 5;
+        p5RemainingSeconds = mins * 60;
+        document.getElementById('p5TimerDisplay').innerText = formatP5Time(p5RemainingSeconds);
+        document.getElementById('p5TypingArea').disabled = false;
+    }
+
+    function startP5TimerOnType() {
+        if (p5TimerRunning) return;
+        p5TimerRunning = true;
+        p5TimerInterval = setInterval(() => {
+            if (p5RemainingSeconds > 0) {
+                p5RemainingSeconds--;
+                document.getElementById('p5TimerDisplay').innerText = formatP5Time(p5RemainingSeconds);
+            }
+            if (p5RemainingSeconds <= 0) {
+                clearInterval(p5TimerInterval);
+                p5TimerInterval = null;
+                p5TimerRunning = false;
+                document.getElementById('p5TypingArea').disabled = true;
+                alert('Time Up! Aapka typing samay poora ho gaya hai.');
+            }
+        }, 1000);
+    }
+
     function loadSelectedP5Para() {
         const docId = document.getElementById('p5ParaSelect').value;
         const p = paragraphs.find(item => item.docId === docId);
         document.getElementById('p5DictationText').innerText = p ? p.content : 'Paragraph select karein...';
+        document.getElementById('p5TypingArea').value = '';
+        resetP5Timer();
     }
 </script>
 </body>
